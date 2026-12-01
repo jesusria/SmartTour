@@ -41,7 +41,8 @@ SELECT
     f.anio,
     f.mes,
     f.nombre_mes,
-    SUM(r.importe) AS ingresos
+    SUM(r.importe) AS ingresos,
+    MAKE_DATE(f.anio, f.mes, 1) AS periodo   -- Lab 06b: fecha del mes para el eje temporal de Metabase
 FROM fact_reservas_hotel r
 JOIN dim_fecha f ON r.fecha_entrada_key = f.fecha_key
 GROUP BY f.anio, f.mes, f.nombre_mes;
